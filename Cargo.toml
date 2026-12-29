@@ -1,0 +1,21 @@
+[package]
+name = "surefoot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Minesweeper for the terminal that never needs a guess, and proves the move you missed"
+license = "MIT"
+repository = "https://github.com/mangodistro/surefoot"
+readme = "README.md"
+keywords = ["minesweeper", "game", "solver", "terminal", "puzzle"]
+categories = ["games", "command-line-utilities"]
+
+[dependencies]
+
+# The tests deal and grade hundreds of boards and check the solver against brute force,
+# which is slow without optimisation.
+[profile.test]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
